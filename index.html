@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Життя у краплі води</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Мікроскоп: Життя у краплі води</h1>
+        <div class="main-layout">
+            <div class="control-panel">
+                <div class="mode-selector" role="group" aria-label="Режим роботи">
+                    <label class="mode-label">
+                        <span class="mode-label-text">Режим:</span>
+                        <span class="mode-status" id="modeStatus" aria-live="polite">Учень</span>
+                    </label>
+                    <button id="modeStudent" class="mode-btn active" data-mode="student" aria-label="Режим учня" aria-pressed="true">
+                        <span class="mode-icon">👤</span>
+                        <span class="mode-name">Учень</span>
+                    </button>
+                    <button id="modeTeacher" class="mode-btn" data-mode="teacher" aria-label="Режим вчителя" aria-pressed="false">
+                        <span class="mode-icon">👨‍🏫</span>
+                        <span class="mode-name">Вчитель</span>
+                    </button>
+                </div>
+                <div class="status-indicator" id="statusIndicator" aria-live="polite">
+                    <span class="status-text">Вибрано: <span id="activeFactorText">—</span></span>
+                </div>
+                <div class="student-hint" id="studentHint" aria-live="polite" style="display: none;"></div>
+                <div class="microscope-panel">
+            <section class="control-section" role="group" aria-label="Оптика">
+                <h2 class="section-title">
+                    <span class="icon">🔬</span>
+                    Оптика
+                </h2>
+                <div class="control-group">
+                    <div class="zoom-controls">
+                        <label class="control-label" title="Збільшення зображення">Масштаб</label>
+                        <div class="zoom-selector">
+                            <button id="zoom4x" class="zoom-btn active" title="Збільшення 4 рази — широке поле зору" aria-label="Масштаб 4× — низьке збільшення, широке поле зору" aria-pressed="true" data-zoom="4">
+                                <span class="zoom-value">4×</span>
+                                <span class="zoom-label">Низький</span>
+                            </button>
+                            <button id="zoom10x" class="zoom-btn" title="Збільшення 10 разів — середнє поле зору" aria-label="Масштаб 10× — середнє збільшення" aria-pressed="false" data-zoom="10">
+                                <span class="zoom-value">10×</span>
+                                <span class="zoom-label">Середній</span>
+                            </button>
+                            <button id="zoom40x" class="zoom-btn" title="Збільшення 40 разів — високе збільшення, вузьке поле зору" aria-label="Масштаб 40× — високе збільшення, детальний перегляд" aria-pressed="false" data-zoom="40">
+                                <span class="zoom-value">40×</span>
+                                <span class="zoom-label">Високий</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="focus-control">
+                        <label class="control-label" for="focusSlider" title="Налаштування чіткості зображення">
+                            <span class="icon">⚙</span>
+                            Фокус
+                        </label>
+                        <div class="slider-container">
+                            <span class="slider-min" title="Нечітке зображення">0</span>
+                            <input type="range" id="focusSlider" class="focus-slider" min="0" max="100" value="50" title="Налаштування чіткості: 0 — нечітко, 100 — дуже чітко" aria-label="Регулятор фокуса: налаштуйте чіткість зображення від 0 до 100">
+                            <span class="slider-max" title="Чітке зображення">100</span>
+                        </div>
+                        <div class="focus-display">
+                            <span id="focusValue" class="focus-value">50%</span>
+                        </div>
+                        <div class="control-hint">Рухайте повзунок для налаштування чіткості</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="control-section" role="group" aria-label="Світло">
+                <h2 class="section-title">
+                    <span class="icon">💡</span>
+                    Світло
+                </h2>
+                <div class="control-group">
+                    <button id="btnLight" class="factor-btn factor-light tooltip-trigger" data-tooltip="Інфузорії уникають яскравого світла" aria-label="Освітлення — увімкнути освітлення, щоб спостерігати фототаксис" aria-pressed="false" data-student-allowed="true">
+                        <span class="factor-icon">☀</span>
+                        <span class="factor-name">Освітлення</span>
+                        <span class="factor-hint">Реакція на світло</span>
+                        <span class="factor-lock-badge">🔒</span>
+                        <span class="factor-indicator"></span>
+                        <span class="tooltip">Інфузорії уникають яскравого світла</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="control-section" role="group" aria-label="Середовище">
+                <h2 class="section-title">
+                    <span class="icon">🧪</span>
+                    Середовище
+                    <span class="mode-badge mode-badge-student" id="modeBadge" aria-hidden="true">Учень</span>
+                </h2>
+                <div class="control-group factors-grid">
+                    <button id="btnFood" class="factor-btn factor-food tooltip-trigger" data-tooltip="Інфузорії рухаються у бік джерела поживи" aria-label="Їжа — додати їжу, щоб спостерігати позитивний хемотаксис" aria-pressed="false" data-student-allowed="true">
+                        <span class="factor-icon">🌿</span>
+                        <span class="factor-name">Їжа</span>
+                        <span class="factor-hint">Рух до джерела</span>
+                        <span class="factor-lock-badge" aria-label="Заблоковано в режимі учня">🔒</span>
+                        <span class="factor-indicator"></span>
+                        <span class="tooltip">Інфузорії рухаються у бік джерела поживи</span>
+                    </button>
+                    <button id="btnAcid" class="factor-btn factor-acid tooltip-trigger" data-tooltip="Шкідливе середовище — рух від джерела" aria-label="Кислота — додати кислоту, щоб спостерігати негативний хемотаксис" aria-pressed="false" data-student-allowed="true">
+                        <span class="factor-icon">⚠</span>
+                        <span class="factor-name">Кислота</span>
+                        <span class="factor-hint">Уникнення шкідливого</span>
+                        <span class="factor-lock-badge" aria-label="Заблоковано в режимі учня">🔒</span>
+                        <span class="factor-indicator"></span>
+                        <span class="tooltip">Шкідливе середовище — рух від джерела</span>
+                    </button>
+                    <button id="btnHeat" class="factor-btn factor-heat tooltip-trigger" data-tooltip="Уникнення перегріву" aria-label="Нагрів — увімкнути локальний нагрів, щоб спостерігати термотаксис. Доступно тільки в режимі вчителя" aria-pressed="false" data-student-allowed="false">
+                        <span class="factor-icon">🔥</span>
+                        <span class="factor-name">Нагрів</span>
+                        <span class="factor-hint">Реакція на температуру</span>
+                        <span class="factor-lock-badge" aria-label="Заблоковано в режимі учня">🔒</span>
+                        <span class="factor-indicator"></span>
+                        <span class="tooltip">Уникнення перегріву</span>
+                    </button>
+                    <button id="btnSalt" class="factor-btn factor-salt tooltip-trigger" data-tooltip="Висока концентрація сповільнює рух" aria-label="Сіль — змінити концентрацію солі, щоб спостерігати вплив на рух. Доступно тільки в режимі вчителя" aria-pressed="false" data-student-allowed="false">
+                        <span class="factor-icon">🧂</span>
+                        <span class="factor-name">Сіль</span>
+                        <span class="factor-hint">Сповільнення руху</span>
+                        <span class="factor-lock-badge" aria-label="Заблоковано в режимі учня">🔒</span>
+                        <span class="factor-indicator"></span>
+                        <span class="tooltip">Висока концентрація сповільнює рух</span>
+                    </button>
+                </div>
+            </section>
+
+                <div class="teacher-controls" id="teacherControls" style="display: none;" role="group" aria-label="Додаткові налаштування для вчителя">
+                    <div class="experiment-controls" role="group" aria-label="Управління експериментом">
+                        <button id="startExperiment" class="experiment-btn experiment-start" aria-label="Почати експеримент" title="Почати запис даних експерименту">
+                            <span class="experiment-icon">▶</span>
+                            <span class="experiment-text">Почати експеримент</span>
+                        </button>
+                        <button id="stopExperiment" class="experiment-btn experiment-stop" aria-label="Завершити експеримент" title="Завершити запис та перейти до аналізу" disabled>
+                            <span class="experiment-icon">⏹</span>
+                            <span class="experiment-text">Завершити експеримент</span>
+                        </button>
+                    </div>
+                    <button id="toggleHints" class="teacher-toggle-btn" aria-label="Перемкнути відображення підказок" aria-pressed="true">
+                        <span class="toggle-icon">💬</span>
+                        <span class="toggle-text">Підказки: Увімкнено</span>
+                    </button>
+                </div>
+                <div class="taxis-charts-container" id="taxisChartsContainer" style="display: none;" role="group" aria-label="Графіки активності таксисів">
+                    <h2 class="charts-title">
+                        <span class="icon">📊</span>
+                        Активність таксисів
+                    </h2>
+                    <canvas id="taxisChartsCanvas" aria-label="Графіки активності таксисів: хемотаксис, фототаксис, термотаксис"></canvas>
+                </div>
+                <div class="experiment-result" id="experimentResult" style="display: none;" role="region" aria-label="Результати експерименту" aria-live="polite">
+                    <h2 class="result-title">
+                        <span class="icon">📋</span>
+                        Висновки експерименту
+                    </h2>
+                    <div class="result-content" id="resultContent"></div>
+                </div>
+                </div>
+            </div>
+            <div class="microscope-view" role="img" aria-label="Поле зору мікроскопа з інфузоріями">
+                <canvas id="microscopeCanvas" title="Поле зору мікроскопа: клацніть після вибору фактора середовища" aria-label="Поле зору мікроскопа. Виберіть фактор середовища на панелі управління та клацніть у полі, щоб додати його"></canvas>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
